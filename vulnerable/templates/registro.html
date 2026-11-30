@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}<h2>Registro de cliente</h2>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<p><label>Nombre completo: <input name="nombre" required maxlength="120"></label></p>
+<p><label>Correo electrónico: <input type="email" name="email" required maxlength="254"></label></p>
+<p><label>Dirección física: <textarea name="direccion" required maxlength="500"></textarea></label></p>
+<p><label>Contraseña: <input type="password" name="password" required minlength="8" maxlength="128"></label></p><button>Crear cuenta</button></form>{% endblock %}

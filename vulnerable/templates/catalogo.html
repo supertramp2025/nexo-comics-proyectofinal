@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block content %}
+<h2>Catálogo de cómics</h2>
+<form method="get" action="{{ url_for('buscar') }}"><label for="q">Buscar por título:</label> <input id="q" name="q" value="{{ q }}" maxlength="250"><button>Buscar</button></form>
+<p>Resultados: {{ comics|length }}</p>
+{% if not comics %}<p>No se encontraron cómics.</p>{% endif %}
+{% for comic in comics %}<article><h3>{{ comic.titulo }}</h3><p>{{ comic.descripcion }}</p><p>Precio: {{ comic.precio_centavos|dinero }}</p>
+{% if session.get('cliente_id') %}<form method="post" action="{{ url_for('comprar', comic_id=comic.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label>Cantidad: <input type="number" name="cantidad" value="1" min="1" max="10" required></label><button>Comprar</button></form>{% else %}<p><a href="{{ url_for('login') }}">Inicia sesión para comprar.</a></p>{% endif %}</article>{% endfor %}
+{% endblock %}

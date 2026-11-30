@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}Nexo Comics{% endblock %}</title></head>
+<body><header><h1>Nexo Comics</h1><nav>
+<a href="{{ url_for('index') }}">Catálogo</a> |
+<a href="{{ url_for('preview') }}">Vista previa de mensaje</a> |
+{% if session.get('cliente_id') %}
+<a href="{{ url_for('perfil', cliente_id=session['cliente_id']) }}">Mi cuenta</a>
+<form action="{{ url_for('logout') }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button>Cerrar sesión</button></form>
+{% else %}<a href="{{ url_for('registro') }}">Registrarse</a> | <a href="{{ url_for('login') }}">Iniciar sesión</a>{% endif %}
+</nav></header><hr>
+{% for mensaje in get_flashed_messages() %}<p role="status">{{ mensaje }}</p>{% endfor %}
+<main>{% block content %}{% endblock %}</main><hr></body></html>

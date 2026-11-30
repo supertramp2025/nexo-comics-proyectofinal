@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<h2>Vista previa de mensaje</h2><p>Escribe un mensaje para acompañar tu regalo.</p><form method="get"><label for="mensaje">Mensaje:</label> <input id="mensaje" name="mensaje" value="{{ mensaje }}" maxlength="2000"><button>Ver mensaje</button></form><h3>Tu mensaje</h3><div id="vista-previa">{{ mensaje|safe }}</div>{% endblock %}

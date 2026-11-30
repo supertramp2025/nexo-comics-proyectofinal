@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<h2>Iniciar sesión</h2><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><p><label>Correo electrónico: <input type="email" name="email" required></label></p><p><label>Contraseña: <input type="password" name="password" required></label></p><button>Ingresar</button></form>{% endblock %}
