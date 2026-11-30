@@ -1,0 +1,3 @@
+Proyecto Final de Ciberseguridad
+Instrucciones:
+Hay dos versions casi iguales de la aplicación: la corregida y la vulnerable. Para ejecutar alguna de ellas, simplemente ingresa al directorio y corre "python3 app.py", e ingresa a 127.0.0.1:5000.
